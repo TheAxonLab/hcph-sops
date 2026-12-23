@@ -26,10 +26,11 @@ To preview code that is not published yet, point to a local clone: `HCPH_CODE=..
 
 ## Redacted values
 
-Telephone numbers, names of computers and the like are replaced by blocks. The values live in a private repository. Whoever has access clones it into
-the folder `secrets/`, once per computer, and the pages show them there:
+Telephone numbers, names of computers and the like are replaced by blocks. The values live in a private repository. Whoever has access keeps one clone
+of it per computer, **outside this folder**, and links to it. The pages built there show the values:
 
-- To mount it: `git clone <address of the private repository> secrets`. The address is not written here on purpose.
-- To update it: `git -C secrets pull`.
+- To link it: `ln -s <folder of the private clone> secrets`. The address of the private repository is not written here on purpose.
+- To be warned before a mistake: `git config core.hooksPath .maint/hooks`. A commit that would add a link to it then stops.
+- To update the values: `git -C secrets pull`.
 
-Git ignores that folder, so that it never becomes part of this repository. **Do not add it as a submodule.**
+Git ignores the link, so that it never becomes part of this repository. **Do not add it as a submodule.**

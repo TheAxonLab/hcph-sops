@@ -1,0 +1,17 @@
+#!/bin/sh
+# Stop a commit that would make a link to the private values public.
+#
+# This repository has no submodules. The private values are reached through
+# the link "secrets", which Git ignores, but "git add -f" does not respect
+# that, and would publish where the link points. Enable it once per clone:
+#
+#     git config core.hooksPath .maint/hooks
+#
+# The same check runs on GitHub for every push and pull request.
+found=$( git ls-files --stage | grep '^160000'; git ls-files -- .gitmodules secrets )
+if [ -n "$found" ]; then
+    echo "This would add a submodule, or the private values, to a public repository:" >&2
+    echo "$found" >&2
+    echo "To take it out: git rm -r --cached secrets; git rm --cached .gitmodules" >&2
+    exit 1
+fi

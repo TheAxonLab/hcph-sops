@@ -81,6 +81,9 @@ theme:
       bug: fontawesome/regular/circle-xmark
 
 
+hooks:
+  - .maint/mkdocs_hooks.py
+
 plugins:
   - search
   - macros:

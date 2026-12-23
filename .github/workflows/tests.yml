@@ -12,3 +12,13 @@ jobs:
         uses: actions/checkout@v4
       - name: Codespell
         uses: codespell-project/actions-codespell@v2
+
+  private:
+    name: Check for links to private values
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: No submodule, and nothing called secrets
+        run: sh .maint/hooks/pre-commit

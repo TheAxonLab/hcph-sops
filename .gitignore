@@ -129,9 +129,10 @@ dmypy.json
 .pyre/
 .DS_Store
 
-# Private values, cloned into place by those who have access. This repository
-# has no submodules: an address in .gitmodules would be public.
-/secrets/
+# Private values: a link to a clone kept outside, for those who have access.
+# No slash at the end, because Git does not take a link for a folder. This
+# repository has no submodules: an address in .gitmodules would be public.
+/secrets
 /.gitmodules
 
 # git-changelog raw draft (curate into docs/changes.md by theme)
