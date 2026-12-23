@@ -7,6 +7,31 @@ All notable changes to these SOPs are documented below, starting with the most r
 	If you have identified a problem, a typo, or something missing, and you know it is not in our tracker, please report it by [creating a new issue](https://github.com/TheAxonLab/hcph-sops/issues/new).
 
 <!-- insertion marker -->
+## Unreleased
+
+The SOPs become text only.
+
+- The code moves, with its history, to
+  [TheAxonLab/hcph-reliability-analysis](https://github.com/TheAxonLab/hcph-reliability-analysis), the address announced in the registered report.
+  Pages show and link to it at a fixed version, set in `study-settings.yml`.
+- The analysis notebooks stay online as they were in June 2026, with a notice. Work on them continues in the new repository.
+- The private repository with the redacted values is no longer a submodule: those who have access clone it into `secrets/`.
+
+## [0.6.0](https://github.com/TheAxonLab/hcph-sops/releases/tag/0.6.0) (December 23, 2026)
+
+<small>[Compare with 0.5.0](https://github.com/TheAxonLab/hcph-sops/compare/0.5.0...0.6.0)</small>
+
+The last version that holds the code of the study.
+
+- Quality control criteria for unprocessed diffusion images, and an audit of the *MRIQC* criteria against the protocol of Hagen et al. ([#464], [#566]).
+- One script for the intake of a session, `add_session.sh` ([#502]).
+- A fix of the build of the website ([#567]).
+
+[#464]: https://github.com/TheAxonLab/hcph-sops/pull/464
+[#502]: https://github.com/TheAxonLab/hcph-sops/pull/502
+[#566]: https://github.com/TheAxonLab/hcph-sops/pull/566
+[#567]: https://github.com/TheAxonLab/hcph-sops/pull/567
+
 ## [0.5.0](https://github.com/TheAxonLab/hcph-sops/releases/tag/0.5.0) (June 12, 2026)
 
 <small>[Compare with 0.4.2](https://github.com/TheAxonLab/hcph-sops/compare/0.4.2...0.5.0)</small>

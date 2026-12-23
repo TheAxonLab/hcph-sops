@@ -22,7 +22,7 @@
         <a name="session-schedule-reliability"></a>
 
 {% filter indent(width=8) %}
-{% include 'code/sessions/schedule.md' %}
+{% include 'sessions/schedule.md' %}
 {% endfilter %}
 
     ??? important "Session schedule: *Standard imaging protocol*"
@@ -30,7 +30,7 @@
         <a name="session-schedule-standard"></a>
 
 {% filter indent(width=8) %}
-{% include 'code/sessions/schedule-wave2.md' %}
+{% include 'sessions/schedule-wave2.md' %}
 {% endfilter %}
 
 ---

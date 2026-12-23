@@ -22,7 +22,6 @@ jobs:
         git config --global user.email "nipreps@gmail.com"
         git config --global user.name "nipreps-bot"
         python -m pip install --upgrade pip
-        pip install -r src/requirements.txt
         pip install -r src/requirements-docs.txt
     - uses: actions/checkout@v4
       with:

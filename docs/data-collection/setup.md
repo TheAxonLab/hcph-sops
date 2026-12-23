@@ -179,14 +179,14 @@ For the best experience, we *daemonize* the synchronization service (meaning, we
 To install it as a service, please follow [the documentation in the appendix](notes-software.md#setting-up-the-synchronization-service-as-a-daemon-in-the-background)
 
 - [ ] Locate the latest version of the synchronization service on your system.
-    It is within the SOPs repository, at ``{{ secrets.data.sops_clone_path | default('<path>') }}/code/synchronization/forward-trigger-service.py``.
+    It is in [the repository of our code](https://github.com/TheAxonLab/hcph-reliability-analysis), at ``{{ secrets.data.code_clone_path | default('<code_clone_path>') }}/synchronization/forward-trigger-service.py``.
 - [ ] Install the necessary libraries <mark>as root</mark>:
     ``` shell
-    sudo python3 -m pip install -r {{ secrets.data.sops_clone_path | default('<path>') }}/code/synchronization/requirements.txt
+    sudo python3 -m pip install -r {{ secrets.data.code_clone_path | default('<code_clone_path>') }}/synchronization/requirements.txt
     ```
 - [ ] Test the service is properly installed:
     ``` shell
-    sudo python3 code/synchronization/forward-trigger-service.py --disable-mmbt-check
+    sudo python3 {{ secrets.data.code_clone_path | default('<code_clone_path>') }}/synchronization/forward-trigger-service.py --disable-mmbt-check
     ```
 
     !!! important "Use the `--disable-mmbt-check` flag only if you do not plan to connect the MMBT-S trigger box"
@@ -203,7 +203,7 @@ To install it as a service, please follow [the documentation in the appendix](no
 
     Return to the original terminal, keeping the other window visible and execute:
     ``` shell
-    python code/synchronization/forward-trigger-client.py
+    python {{ secrets.data.code_clone_path | default('<code_clone_path>') }}/synchronization/forward-trigger-client.py
     ```
 
     The log file should now have added two lines like:

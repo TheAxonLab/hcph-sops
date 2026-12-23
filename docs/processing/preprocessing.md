@@ -30,7 +30,7 @@
 
     ``` bash
 {% filter indent(width=4) %}
-{% include 'code/fmriprep/fmriprep-anatonly.sbatch' %}
+{% include 'fmriprep/fmriprep-anatonly.sbatch' %}
 {% endfilter %}
     ```
 
@@ -45,7 +45,7 @@
 
     ``` bash
 {% filter indent(width=4) %}
-{% include 'code/fmriprep/fmriprep.sbatch' %}
+{% include 'fmriprep/fmriprep.sbatch' %}
 {% endfilter %}
     ```
 
@@ -72,13 +72,13 @@
    
     ``` bash title="Bash script to submit a job array with one scanning session each"
     {% filter indent(width=4) %}
-    {% include 'code/fmriprep/submit-fmriprep.sh' %}
+    {% include 'fmriprep/submit-fmriprep.sh' %}
     {% endfilter %}
     ```
 
     ``` bash title="Sbatch to submit a single session (corresponding to ss-fmriprep.sh in the script above)"
     {% filter indent(width=4) %}
-    {% include 'code/fmriprep/ss-fmriprep.sh' %}
+    {{ code("fmriprep/ss-fmriprep.sh") }}
     {% endfilter %}
     ```
 

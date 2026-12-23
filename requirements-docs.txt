@@ -1,7 +1,7 @@
 # Pinned dependency set used to BUILD the documentation site (CI: deploy.yml).
 # Keep this reproducible: exact pins only. Notebooks are rendered from stored
 # outputs (mkdocs-jupyter execute=False), so the scientific/analysis stack is
-# NOT needed here -- it lives in requirements.txt.
+# NOT needed here: it lives with the code, in hcph-reliability-analysis.
 #
 # NOTE: the old mkpdfs-mkdocs-plugin (unpinned @master git fork) and its
 # WeasyPrint<53 dependency were removed: the `mkpdfs` plugin is disabled in

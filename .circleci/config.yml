@@ -17,7 +17,7 @@ jobs:
           command: source myenv/bin/activate
       - run:
           name: Install requirements
-          command: python -m pip install -r requirements.txt
+          command: python -m pip install -r requirements-docs.txt
       - run:
           name: Build preview
           command: python -m mkdocs build --site-dir _SOPs_preview

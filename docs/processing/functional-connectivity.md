@@ -12,7 +12,7 @@ An example of data structure should be as follows:
 │   │       └── ses-15
 ```
 
-Then, the functional connectivity matrices can be computed using the `funconn.py` script.
+Then, the functional connectivity matrices can be computed using the [`funconn.py` script]({{ code_url("fmri/funconn.py") }}).
 The simplest call of the script only needs a derivative dataset (usually from *fMRIPrep*).
 Following the above data structure, it would be called as follows:
 ``` bash

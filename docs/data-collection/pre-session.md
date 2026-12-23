@@ -41,7 +41,7 @@ We MUST verify that *{{ secrets.hosts.psychopy | default("███") }}* correc
     ```
 - [ ] Manually spin up the trigger-forwarding service:
     ``` shell
-    sudo python3 code/synchronization/forward-trigger-service.py --disable-mmbt-check
+    sudo python3 {{ secrets.data.code_clone_path | default('<code_clone_path>') }}/synchronization/forward-trigger-service.py --disable-mmbt-check
     ```
 
 ??? important "Make sure to load the correct environment"

@@ -12,7 +12,7 @@
     For conveniency, this is the session schedule (<mark>today is {{ now() }}</mark>):
 
 {% filter indent(width=4) %}
-{% include 'code/sessions/schedule.md' %}
+{% include 'sessions/schedule.md' %}
 {% endfilter %}
 
 !!! warning "Report all observations in the session notes"
