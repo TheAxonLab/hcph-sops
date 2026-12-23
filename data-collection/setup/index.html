@@ -2202,6 +2202,8 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
+  
                   
 
 
@@ -2419,13 +2421,13 @@ For the best experience, we <em>daemonize</em> the synchronization service (mean
 To install it as a service, please follow <a href="../notes-software/#setting-up-the-synchronization-service-as-a-daemon-in-the-background">the documentation in the appendix</a></p>
 <ul class="task-list">
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Locate the latest version of the synchronization service on your system.
-    It is within the <abbr title="standard operating procedures">SOPs</abbr> repository, at <code>&lt;path&gt;/code/synchronization/forward-trigger-service.py</code>.</li>
+    It is in <a href="https://github.com/TheAxonLab/hcph-reliability-analysis">the repository of our code</a>, at <code>&lt;code_clone_path&gt;/synchronization/forward-trigger-service.py</code>.</li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Install the necessary libraries <mark>as root</mark>:
-    <div class="language-shell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>&lt;path&gt;/code/synchronization/requirements.txt
+    <div class="language-shell highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>sudo<span class="w"> </span>python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>&lt;code_clone_path&gt;/synchronization/requirements.txt
 </span></code></pre></div></li>
 <li class="task-list-item">
 <p><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Test the service is properly installed:
-    <div class="language-shell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>python3<span class="w"> </span>code/synchronization/forward-trigger-service.py<span class="w"> </span>--disable-mmbt-check
+    <div class="language-shell highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>sudo<span class="w"> </span>python3<span class="w"> </span>&lt;code_clone_path&gt;/synchronization/forward-trigger-service.py<span class="w"> </span>--disable-mmbt-check
 </span></code></pre></div></p>
 <div class="admonition important">
 <p class="admonition-title">Use the <code>--disable-mmbt-check</code> flag only if you do not plan to connect the MMBT-S trigger box</p>
@@ -2441,7 +2443,7 @@ Then, open and follow the log file:
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a>less<span class="w"> </span>+F<span class="w"> </span>/var/log/forward-trigger-service.log
 </span></code></pre></div></p>
 <p>Return to the original terminal, keeping the other window visible and execute:
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>code/synchronization/forward-trigger-client.py
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a>python<span class="w"> </span>&lt;code_clone_path&gt;/synchronization/forward-trigger-client.py
 </span></code></pre></div></p>
 <p>The log file should now have added two lines like:
 <div class="language-text highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a>2023-10-12 14:44:31.788 - INFO - Data received: &lt;b&#39;\x02&#39;&gt;
@@ -2591,6 +2593,7 @@ for CO<sub>2</sub> and 20.946 ±0.003% for O<sub>2</sub>.</p>
 
 
                 
+
               </article>
             </div>
           

@@ -1924,6 +1924,8 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
+  
                   
 
 
@@ -1980,7 +1982,7 @@
     <div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>sudo<span class="w"> </span>socat<span class="w"> </span>PTY,link<span class="o">=</span>/tmp/virtual_serial_port<span class="w"> </span>PTY,link<span class="o">=</span>/dev/ttyACM0,group-late<span class="o">=</span>dialout,mode<span class="o">=</span><span class="m">666</span>,b9600
 </span></code></pre></div></li>
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Manually spin up the trigger-forwarding service:
-    <div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>python3<span class="w"> </span>code/synchronization/forward-trigger-service.py<span class="w"> </span>--disable-mmbt-check
+    <div class="language-shell highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>sudo<span class="w"> </span>python3<span class="w"> </span>&lt;code_clone_path&gt;/synchronization/forward-trigger-service.py<span class="w"> </span>--disable-mmbt-check
 </span></code></pre></div></li>
 </ul>
 <details class="important">
@@ -2053,6 +2055,7 @@
 
 
                 
+
               </article>
             </div>
           

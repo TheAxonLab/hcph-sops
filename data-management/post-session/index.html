@@ -2252,6 +2252,8 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
+  
                   
 
 
@@ -2319,7 +2321,7 @@ The script must be run from the root of the <em>DataLad</em> dataset working tre
 <ul class="task-list">
 <li class="task-list-item">
 <p><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Run the automated intake script on the downloaded <abbr title="Digital Imaging and Communications in Medicine">DICOM</abbr> session folder:</p>
-<div class="language-bash highlight"><span class="filename">One-command session intake</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>bash<span class="w"> </span>&lt;path&gt;/code/datalad/add_session.sh<span class="w"> </span>&lt;path-to-DICOM-session-folder&gt;
+<div class="language-bash highlight"><span class="filename">One-command session intake</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>bash<span class="w"> </span>&lt;code_clone_path&gt;/datalad/add_session.sh<span class="w"> </span>&lt;path-to-DICOM-session-folder&gt;
 </span></code></pre></div>
 <div class="admonition important">
 <p class="admonition-title">Host- and study-specific values are configurable</p>
@@ -2475,8 +2477,8 @@ The script must be run from the root of the <em>DataLad</em> dataset working tre
 </span><span id="__span-5-22"><a id="__codelineno-5-22" name="__codelineno-5-22"></a><span class="c1">#   PARTICIPANT_PREFIX  registered patient-id prefix used to parse the session   [sub-2022_11_07_]</span>
 </span><span id="__span-5-23"><a id="__codelineno-5-23" name="__codelineno-5-23"></a><span class="c1">#   SUBJECT             BIDS subject label                                        [001]</span>
 </span><span id="__span-5-24"><a id="__codelineno-5-24" name="__codelineno-5-24"></a><span class="c1">#   BIDS_ROOT           dataset root / HeuDiConv output dir                       [/data/datasets/hcph]</span>
-</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25"></a><span class="c1">#   SOPS_ROOT           local clone of this SOPs repository                       [$HOME/workspace/hcph-sops]</span>
-</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26"></a><span class="c1">#   HEURISTIC           HeuDiConv heuristic file                                  [$SOPS_ROOT/code/heudiconv/reproin.py]</span>
+</span><span id="__span-5-25"><a id="__codelineno-5-25" name="__codelineno-5-25"></a><span class="c1">#   CODE_ROOT           local clone of this repository                            [the one that holds this script]</span>
+</span><span id="__span-5-26"><a id="__codelineno-5-26" name="__codelineno-5-26"></a><span class="c1">#   HEURISTIC           HeuDiConv heuristic file                                  [$CODE_ROOT/heudiconv/reproin.py]</span>
 </span><span id="__span-5-27"><a id="__codelineno-5-27" name="__codelineno-5-27"></a><span class="c1">#   PYBIDS              pybids executable                                         [pybids]</span>
 </span><span id="__span-5-28"><a id="__codelineno-5-28" name="__codelineno-5-28"></a><span class="c1">#   DATASET_BRANCH      default branch of the dataset repository                  [master]</span>
 </span><span id="__span-5-29"><a id="__codelineno-5-29" name="__codelineno-5-29"></a><span class="c1">#   ISSUE_REPO          repo holding the per-session &quot;scan&quot; issues               [TheAxonLab/hcph-dataset]</span>
@@ -2496,8 +2498,8 @@ The script must be run from the root of the <em>DataLad</em> dataset working tre
 </span><span id="__span-5-43"><a id="__codelineno-5-43" name="__codelineno-5-43"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">PARTICIPANT_PREFIX</span><span class="p">:=sub-2022_11_07_</span><span class="si">}</span><span class="s2">&quot;</span>
 </span><span id="__span-5-44"><a id="__codelineno-5-44" name="__codelineno-5-44"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SUBJECT</span><span class="p">:=001</span><span class="si">}</span><span class="s2">&quot;</span>
 </span><span id="__span-5-45"><a id="__codelineno-5-45" name="__codelineno-5-45"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">BIDS_ROOT</span><span class="p">:=/data/datasets/hcph</span><span class="si">}</span><span class="s2">&quot;</span>
-</span><span id="__span-5-46"><a id="__codelineno-5-46" name="__codelineno-5-46"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">SOPS_ROOT</span><span class="p">:=</span><span class="nv">$HOME</span><span class="p">/workspace/hcph-sops</span><span class="si">}</span><span class="s2">&quot;</span>
-</span><span id="__span-5-47"><a id="__codelineno-5-47" name="__codelineno-5-47"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">HEURISTIC</span><span class="p">:=</span><span class="si">${</span><span class="nv">SOPS_ROOT</span><span class="si">}</span><span class="p">/code/heudiconv/reproin.py</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span id="__span-5-46"><a id="__codelineno-5-46" name="__codelineno-5-46"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">CODE_ROOT</span><span class="p">:=</span><span class="k">$(</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span><span class="s2">&quot;</span><span class="k">$(</span><span class="w"> </span>dirname<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">BASH_SOURCE</span><span class="p">[0]</span><span class="si">}</span><span class="s2">&quot;</span><span class="w"> </span><span class="k">)</span><span class="s2">/..&quot;</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">pwd</span><span class="w"> </span><span class="k">)</span><span class="si">}</span><span class="s2">&quot;</span>
+</span><span id="__span-5-47"><a id="__codelineno-5-47" name="__codelineno-5-47"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">HEURISTIC</span><span class="p">:=</span><span class="si">${</span><span class="nv">CODE_ROOT</span><span class="si">}</span><span class="p">/heudiconv/reproin.py</span><span class="si">}</span><span class="s2">&quot;</span>
 </span><span id="__span-5-48"><a id="__codelineno-5-48" name="__codelineno-5-48"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">PYBIDS</span><span class="p">:=pybids</span><span class="si">}</span><span class="s2">&quot;</span>
 </span><span id="__span-5-49"><a id="__codelineno-5-49" name="__codelineno-5-49"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">DATASET_BRANCH</span><span class="p">:=master</span><span class="si">}</span><span class="s2">&quot;</span>
 </span><span id="__span-5-50"><a id="__codelineno-5-50" name="__codelineno-5-50"></a>:<span class="w"> </span><span class="s2">&quot;</span><span class="si">${</span><span class="nv">ISSUE_REPO</span><span class="p">:=TheAxonLab/hcph-dataset</span><span class="si">}</span><span class="s2">&quot;</span>
@@ -3680,10 +3682,10 @@ Please note the <code>protocols2fix</code> variable in our heuristic file, where
 </div>
 <ul class="task-list">
 <li class="task-list-item">
-<p><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Run <em>HeuDiConv</em> with our heuristic file <code>&lt;path&gt;/code/heudiconv/reproin.py</code>:</p>
+<p><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Run <em>HeuDiConv</em> with our heuristic file <code>&lt;code_clone_path&gt;/heudiconv/reproin.py</code>:</p>
 <div class="language-bash highlight"><span class="filename">Executing HeuDiConv</span><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="ch">#!/bin/bash</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a>heudiconv<span class="w"> </span>-s<span class="w"> </span><span class="s2">&quot;001&quot;</span><span class="w"> </span>-ss<span class="w"> </span><span class="s2">&quot;pilot001&quot;</span><span class="w"> </span>-b<span class="w"> </span>-l<span class="w"> </span>.<span class="w"> </span>-o<span class="w"> </span>/data/datasets/hcph/<span class="w"> </span><span class="se">\</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">          </span>-f<span class="w"> </span>&lt;sops_clone_path&gt;/code/heudiconv/reproin.py<span class="w"> </span><span class="se">\</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">          </span>-f<span class="w"> </span>&lt;code_clone_path&gt;/heudiconv/reproin.py<span class="w"> </span><span class="se">\</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">          </span>--files<span class="w"> </span>/data/datasets/hcph-pilot-sourcedata/<span class="se">\</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">                  </span>sub-01/<span class="se">\</span>
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">                  </span>ses-18950702/
@@ -3986,7 +3988,7 @@ Please note the <code>protocols2fix</code> variable in our heuristic file, where
 <h3 id="generate-bids-events-files">Generate <abbr title="Brain Imaging Data Structure">BIDS</abbr>' <em>events</em> files<a class="headerlink" href="#generate-bids-events-files" title="Permanent link">&para;</a></h3>
 <ul class="task-list">
 <li class="task-list-item">
-<p><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Execute conversion with <code>code/events/psychopy2events</code>:</p>
+<p><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Execute conversion with <a href="https://github.com/TheAxonLab/hcph-reliability-analysis/blob/0.1.0/events/psychopy2events.py"><code>events/psychopy2events.py</code></a>:</p>
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a>python<span class="w"> </span>psychopy2events.py<span class="w"> </span>--path<span class="w"> </span>./outputdir/sub-001/ses-pilot016/func/
 </span></code></pre></div>
 </li>
@@ -4404,6 +4406,7 @@ This cache can be leverage by adding the <code>--bids-database-dir /data/dataset
 
 
                 
+
               </article>
             </div>
           

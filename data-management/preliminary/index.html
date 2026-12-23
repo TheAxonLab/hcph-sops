@@ -1980,6 +1980,8 @@
               
               <article class="md-content__inner md-typeset">
                 
+  
+  
                   
 
 
@@ -2000,9 +2002,9 @@ When employing high-performance computing (<abbr title="high-performance computi
 <li class="task-list-item"><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Designate a host and folder where data will be centralized.
     In the context of this study, the primary copy of data will be downloaded into &lt;hostname&gt;, under the path <code>/data/datasets/hcph-pilot-sourcedata</code> for the piloting acquisitions and <code>/data/datasets/hcph-sourcedata</code> for the experimental data collection.</li>
 <li class="task-list-item">
-<p><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Install the <code>bids</code> <em>DataLad procedure</em> provided from this repository to facilitate the correct intake of data and metadata:</p>
+<p><label class="task-list-control"><input type="checkbox"/><span class="task-list-indicator"></span></label> Install the <code>bids</code> <em>DataLad procedure</em> provided with <a href="https://github.com/TheAxonLab/hcph-reliability-analysis">our code</a> to facilitate the correct intake of data and metadata:</p>
 <div class="language-shell highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nv">PYTHON_SITE_PACKAGES</span><span class="o">=</span><span class="k">$(</span><span class="w"> </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s1">&#39;import sysconfig; print(sysconfig.get_paths()[&quot;purelib&quot;])&#39;</span><span class="w"> </span><span class="k">)</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ln<span class="w"> </span>-s<span class="w"> </span>&lt;path&gt;/code/datalad/cfg_bids.py<span class="w"> </span><span class="si">${</span><span class="nv">PYTHON_SITE_PACKAGES</span><span class="si">}</span>/datalad/resources/procedures/
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ln<span class="w"> </span>-s<span class="w"> </span>&lt;code_clone_path&gt;/datalad/cfg_bids.py<span class="w"> </span><span class="si">${</span><span class="nv">PYTHON_SITE_PACKAGES</span><span class="si">}</span>/datalad/resources/procedures/
 </span></code></pre></div>
 <details class="bug">
 <summary><em>DataLad</em>'s documentation does not recommend this approach</summary>
@@ -2237,6 +2239,7 @@ For example, let's nest the <em>FreeSurfer</em> derivatives into the <code>sourc
 
 
                 
+
               </article>
             </div>
           
