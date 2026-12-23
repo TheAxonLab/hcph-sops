@@ -1,5 +1,20 @@
 {% extends "base.html" %}
 
+{# The analysis notebooks are kept as they were published. Work goes on elsewhere. #}
+{% block content %}
+  {% if page.file.src_uri.startswith("analysis/") %}
+  <div class="admonition note">
+    <p class="admonition-title">This page is no longer updated</p>
+    <p>
+      It shows the analysis as it was in June 2026. The notebooks continue in
+      <a href="https://github.com/TheAxonLab/hcph-reliability-analysis/tree/main/analysis/notebooks">TheAxonLab/hcph-reliability-analysis</a>,
+      with the rest of the code of the study.
+    </p>
+  </div>
+  {% endif %}
+  {{ super() }}
+{% endblock %}
+
 {#
   Load the MathJax 3 library from a pinned jsDelivr URL with Subresource
   Integrity (SRI). MkDocs' `extra_javascript` cannot express an `integrity`

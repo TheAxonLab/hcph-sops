@@ -3,7 +3,7 @@ The first step before releasing the data is to deface the T1w and T2w images for
 To perform defacing, we are using a software called PyDeface (Gulban et al. 2019).
 To proceed, run the following command in the command line:
 ```bash
-    bash ./code/defacing/run_pydeface.sh
+    bash {{ secrets.data.code_clone_path | default('<code_clone_path>') }}/defacing/run_pydeface.sh
 ```
 
 ## Release checklist

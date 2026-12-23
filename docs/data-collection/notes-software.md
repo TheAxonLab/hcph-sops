@@ -63,9 +63,9 @@
     ``` shell
     python -c "import wx; a=wx.App(); wx.Frame(None,title='hello world').Show(); a.MainLoop();"
     ```
-- [ ] Install our *HCPh-signals* package (assumes these SOPs are checked out at `{{ secrets.data.sops_clone_path | default('<path>') }}`:
+- [ ] Install our *HCPh-signals* package (assumes [our code](https://github.com/TheAxonLab/hcph-reliability-analysis) is checked out at `{{ secrets.data.code_clone_path | default('<code_clone_path>') }}`):
     ``` shell
-    cd {{ secrets.data.sops_clone_path | default('<path>') }}/code/signals
+    cd {{ secrets.data.code_clone_path | default('<code_clone_path>') }}/signals
     python -m pip install .
     ```
 

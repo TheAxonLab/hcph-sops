@@ -1,5 +1,11 @@
 ## Study-wise settings that can be shared publicly
 
+# The code that the pages show and link to. The version is a tag or a commit,
+# never a branch: pages must change only when somebody decides it.
+code:
+  repository: 'TheAxonLab/hcph-reliability-analysis'
+  version: '0.1.0'
+
 mri:
   timings:
     dwi: '33min 11s'

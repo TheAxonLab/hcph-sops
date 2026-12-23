@@ -89,11 +89,12 @@ plugins:
         - secrets: 'secrets/settings.yml'
         - settings: 'study-settings.yml'
       on_undefined: lax
+      # A file of the code that cannot be read must stop the build. Without
+      # this, the error is printed in the page, and the page is published.
+      on_error_fail: true
   - mkdocs-jupyter:
       ignore:
         - "*.py"
-        - "assets/code/physioconv/.ipynb_checkpoints/physio-to-bids-checkpoint.ipynb"
-        - "assets/code/physioconv/physio-to-bids.ipynb"
   # - mkpdfs:
   #     company: Lausanne University Hospital (CHUV)
   #     author: The Axon Lab

@@ -42,7 +42,7 @@
     - [ ] Adapt the following code to your setup to check this automatically. Adapt it to your setup.
         ```shell
 {% filter indent(width=8) %}
-{% include 'code/qc/check_all_reports_generated.py' %}
+{{ code("qc/check_all_reports_generated.py") }}
 {% endfilter %}
         ```
     

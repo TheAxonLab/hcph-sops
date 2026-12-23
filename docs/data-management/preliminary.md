@@ -10,11 +10,11 @@ When employing high-performance computing (HPC), we provide [some specific guide
 
 - [ ] Designate a host and folder where data will be centralized.
     In the context of this study, the primary copy of data will be downloaded into {{ secrets.hosts.oesteban | default('&lt;hostname&gt;') }}, under the path `{{ settings.paths.pilot_sourcedata }}` for the piloting acquisitions and `{{ settings.paths.sourcedata }}` for the experimental data collection.
-- [ ] Install the `bids` *DataLad procedure* provided from this repository to facilitate the correct intake of data and metadata:
+- [ ] Install the `bids` *DataLad procedure* provided with [our code](https://github.com/TheAxonLab/hcph-reliability-analysis) to facilitate the correct intake of data and metadata:
 
     ``` shell
     PYTHON_SITE_PACKAGES=$( python -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])' )
-    ln -s {{ secrets.data.sops_clone_path | default('<path>') }}/code/datalad/cfg_bids.py ${PYTHON_SITE_PACKAGES}/datalad/resources/procedures/
+    ln -s {{ secrets.data.code_clone_path | default('<code_clone_path>') }}/datalad/cfg_bids.py ${PYTHON_SITE_PACKAGES}/datalad/resources/procedures/
     ```
 
     ??? bug "*DataLad*'s documentation does not recommend this approach"
@@ -45,7 +45,7 @@ When employing high-performance computing (HPC), we provide [some specific guide
 
     ``` bash title="bash oneliner to link sessions"
 {% filter indent(width=4) %}
-{% include 'code/pacsman/softlinks-trick.sh' %}
+{% include 'pacsman/softlinks-trick.sh' %}
 {% endfilter %}
     ```
 -->

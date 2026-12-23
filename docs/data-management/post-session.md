@@ -32,7 +32,7 @@ To do so, you'll need to first [download the data from PACS](#download-the-data-
 
     ``` text title="mydata-onesession.csv"
 {% filter indent(width=4) %}
-{% include 'code/pacsman/mydata-onesession.csv' %}
+{% include 'pacsman/mydata-onesession.csv' %}
 {% endfilter %}
     ```
 
@@ -67,7 +67,7 @@ To do so, you'll need to first [download the data from PACS](#download-the-data-
 - [ ] Run the automated intake script on the downloaded DICOM session folder:
 
     ``` bash title="One-command session intake"
-    bash {{ secrets.data.sops_clone_path | default('<path>') }}/code/datalad/add_session.sh <path-to-DICOM-session-folder>
+    bash {{ secrets.data.code_clone_path | default('<code_clone_path>') }}/datalad/add_session.sh <path-to-DICOM-session-folder>
     ```
 
     !!! important "Host- and study-specific values are configurable"
@@ -78,7 +78,7 @@ To do so, you'll need to first [download the data from PACS](#download-the-data-
 
     ``` {.bash linenums="1"}
 {% filter indent(width=4) %}
-{% include 'code/datalad/add_session.sh' %}
+{{ code("datalad/add_session.sh") }}
 {% endfilter %}
     ```
 
@@ -97,7 +97,7 @@ To support backward compatibility (and some extra, currently unsupported feature
 
     ``` {.python linenums="1" hl_lines="113-148"}
 {% filter indent(width=4) %}
-{% include 'code/heudiconv/reproin.py' %}
+{{ code("heudiconv/reproin.py") }}
 {% endfilter %}
     ```
 
@@ -107,11 +107,11 @@ To support backward compatibility (and some extra, currently unsupported feature
     varied substantially.
     Please note the `protocols2fix` variable in our heuristic file, where the compatibility is implemented.
 
-- [ ] Run *HeuDiConv* with our heuristic file `{{ secrets.data.sops_clone_path | default('<path>') }}/code/heudiconv/reproin.py`:
+- [ ] Run *HeuDiConv* with our heuristic file `{{ secrets.data.code_clone_path | default('<code_clone_path>') }}/heudiconv/reproin.py`:
 
     ``` bash title="Executing HeuDiConv"
 {% filter indent(width=4) %}
-{% include 'code/heudiconv/heudiconv_example.sh' %}
+{% include 'heudiconv/heudiconv_example.sh' %}
 {% endfilter %}
     ```
 
@@ -123,7 +123,7 @@ To support backward compatibility (and some extra, currently unsupported feature
 
         ``` text
 {% filter indent(width=8) %}
-{% include 'code/data_loader/example01.txt' %}
+{% include 'heudiconv/example01.txt' %}
 {% endfilter %}
         ```
 
@@ -133,7 +133,7 @@ To support backward compatibility (and some extra, currently unsupported feature
 
         ``` text
 {% filter indent(width=8) %}
-{% include 'code/data_loader/example02.txt' %}
+{% include 'heudiconv/example02.txt' %}
 {% endfilter %}
         ```
 
@@ -166,7 +166,7 @@ To support backward compatibility (and some extra, currently unsupported feature
 
 ### Generate BIDS' *events* files
 
-- [ ] Execute conversion with `code/events/psychopy2events`:
+- [ ] Execute conversion with [`events/psychopy2events.py`]({{ code_url("events/psychopy2events.py") }}):
 
     ``` shell
     python psychopy2events.py --path ./outputdir/sub-001/ses-pilot016/func/

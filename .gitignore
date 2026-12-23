@@ -1,5 +1,3 @@
-.gitmodules
-
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[cod]
@@ -131,8 +129,10 @@ dmypy.json
 .pyre/
 .DS_Store
 
-#Git submodule
-.gitmodules
+# Private values, cloned into place by those who have access. This repository
+# has no submodules: an address in .gitmodules would be public.
+/secrets/
+/.gitmodules
 
 # git-changelog raw draft (curate into docs/changes.md by theme)
 .maint/changelog-draft.md
